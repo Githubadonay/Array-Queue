@@ -1,9 +1,9 @@
-/*class ArrayQueue {
+class ArrayQueue {
     private String[] queue;
     private int front;
     private int rear;
-    private int capacity;   
-    private int size;
+    private int capacity;   // the maxumum size od the queue
+    private int size;// number of elements in the queue
 
     public ArrayQueue(int capacity) {
         queue = new String[capacity];
@@ -15,12 +15,28 @@
   
     // Insert an element at the rear
     public void enQueue(String value) {
+        if(this.size == this.capacity){
+            throw new IllegalArgumentException("The queue is full!!");
+        }
+        else{
+            rear++;
+            queue[rear] = value;
+            size++;
+        }
        
     }
   
     // Remove an element from the front
     public String deQueue() {
+        if(isEmpty()){
+            throw new IllegalArgumentException("The queue is emplty!");
+        }
+        String tmp = queue[this.front];
+        front++;
+        size--;
+        return tmp;
         
+
     }
   
     // Peek front element
@@ -51,4 +67,3 @@
         return contents.toString().trim();
     }
 }
-*/
